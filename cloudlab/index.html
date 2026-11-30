@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Entry to Mohamed Bekkali’s private doctoral workspace.">
+  <title>CloudLab | Mohamed Bekkali</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    body {min-height:100vh; min-height:100svh; display:flex; flex-direction:column}
+    header nav {flex-wrap:wrap; padding-block:12px}
+    .language {display:flex; gap:4px}
+    .language a {color:#c8dae6; padding:6px 10px; font-size:1rem; text-decoration:none}
+    .language [aria-current="true"] {color:white; text-decoration:underline; text-decoration-color:var(--teal); text-underline-offset:6px}
+    .portal {display:grid; align-items:center; flex:1; background:var(--deep); color:white; padding:clamp(56px,11vw,144px) 0}
+    .portal .wrap {padding-inline-start:clamp(15px,4vw,54px); border-inline-start:3px solid var(--teal)}
+    .portal p {color:#d5e2eb; max-width:48ch; font-size:1.1rem}
+    .portal h1 {font-size:clamp(3.6rem,10vw,6.4rem); letter-spacing:-.06em}
+    .portfolio-link {display:inline-block; margin-block:18px}
+    @media(max-width:500px) {header nav {gap:12px}.language a {padding:4px}.brand small {font-size:.65rem}}
+  </style>
+</head>
+<body>
+  <header>
+    <nav aria-label="Main navigation">
+      <a class="brand" href="../"><span class="mark" aria-hidden="true">MB</span><span>Mohamed Bekkali<small id="role">DOCTORAL RESEARCHER</small></span></a>
+      <div class="language" aria-label="Language">
+        <a href="?lang=en" lang="en" hreflang="en" id="en" aria-current="true">English</a>
+        <a href="?lang=fr" lang="fr" hreflang="fr" id="fr">Français</a>
+      </div>
+    </nav>
+  </header>
+  <main class="portal">
+    <div class="wrap">
+      <h1>CloudLab<span>.</span></h1>
+      <p id="description">Sign in with an authorized account to open the private doctoral workspace.</p>
+      <a class="btn primary" id="open" href="https://cloudlab-doctorat-bekkali.intentitem2.chatgpt.site/">Open CloudLab</a>
+    </div>
+  </main>
+  <div class="wrap"><a class="portfolio-link" id="back" href="../">Return to portfolio</a></div>
+  <script>
+    if (new URLSearchParams(location.search).get('lang') === 'fr') {
+      document.documentElement.lang = 'fr';
+      document.querySelector('nav').setAttribute('aria-label', 'Navigation principale');
+      document.querySelector('.language').setAttribute('aria-label', 'Langue');
+      document.getElementById('role').textContent = 'DOCTORANT';
+      document.getElementById('description').textContent = 'Connectez-vous avec un compte autorisé pour accéder à l’espace doctoral privé.';
+      document.getElementById('open').textContent = 'Ouvrir CloudLab';
+      document.getElementById('back').textContent = 'Retour au portfolio';
+      document.getElementById('en').removeAttribute('aria-current');
+      document.getElementById('fr').setAttribute('aria-current', 'true');
+    }
+  </script>
+</body>
+</html>
